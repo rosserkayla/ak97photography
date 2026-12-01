@@ -212,13 +212,13 @@ a:hover {
 /* About Us Page */
 
 .layout-container {
-  display: grid;
+  display: flex;
   grid-template-columns: 1fr 1fr; 
-  gap: 2rem;
+  gap: 24px;
   align-items: center; 
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 20px;
   background-color: #D2B48C;
   
 }
@@ -956,7 +956,29 @@ input[type=submit]:hover {
     width: 100%;
     max-width: 750px;
   }
+
+  .layout-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 92%;
+    margin-inline: auto;
+    gap: 2rem;
+  }
+
+  .photo-grid {
+    order: -1;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .text-content {
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+  }
 }
+
 
 /* 2. Mobile View (Screens smaller than 650px) */
 @media (max-width: 650px) {
@@ -999,7 +1021,20 @@ input[type=submit]:hover {
     font-size: 1rem;
     line-height: 1.6;
   }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Keeps a clean 2x2 collage on phones (use 1fr for a single column) */
+    gap: 0.75rem;
+  }
+
+  .photo-grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
 }
+
  
 /* Homepage Responsive */
 
@@ -1048,95 +1083,62 @@ input[type=submit]:hover {
   }
 }
 
-/* 2. Mobile Phone View (650px and smaller) */
-@media (max-width: 650px) {
+/* Mobile & Tablet View (768px and smaller) */
+@media (max-width: 768px) {
+  /* 1. Keeps "Your Story" above, pictures in middle, "Through Our Lens" below */
   .image-box {
-    margin: 2.5rem auto;
-    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    padding-inline: 1rem;
   }
 
-  .text-above .title-line {
-    font-size: 1.85rem;
-  }
-
-  .text-below .subtitle-line {
-    font-size: 1.2rem;
-  }
-
-  .image-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.6rem;
-    margin-bottom: 0;
-  }
-
-  .image-row .img-center {
-    grid-column: 1 / -1;
-    order: -1;
+.image-row {
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 1.5rem; 
     width: 100%;
-    height: 240px;
-    object-fit: cover;
+    height: auto;
+    padding: 0;
   }
 
   .image-row .img-left,
+  .image-row .img-center,
   .image-row .img-right {
+    position: static;
     transform: none;
-    margin-top: 0;
-    width: 100%;
-    height: 185px;
+    margin: 0 auto;
+    padding: 0;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: 90%;
+    max-width: 350px;
+    height: 220px;
     object-fit: cover;
-  }
-
-  .text-side p,
-  .text-side2 p {
-    font-size: 1.15rem;
-    line-height: 1.5;
+    display: block;
   }
 }
 
-
-/* 2. Mobile Phone View (600px and smaller) */
-@media (max-width: 600px) {
-  .image-box {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-  }
-
-  .img-center {
-    grid-column: 1 / -1;
-    order: -1;
-    width: 100%;
-    height: 240px;
-    object-fit: cover;
-  }
-
-  .img-left,
-  .img-right {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-  }
-
-  .text-overlay {
-    position: absolute;
-    inset: 0;
+  /* 4. Centers the top and bottom sections ("Welcome" & "Thank You...") too */
+  .row-container,
+  .row-container2 {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 1rem;
+    gap: 1rem;
   }
 
-  .text-side p,
-  .text-side2 p {
-    font-size: 1.15rem;
-    line-height: 1.5;
-    padding-inline: 0.5rem;
+  .row-container2 .image-side2 {
+    order: -1;
   }
-}
+
+
 
 /* Contact Us Responsive */
 
